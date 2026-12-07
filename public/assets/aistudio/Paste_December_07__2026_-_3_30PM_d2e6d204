@@ -1,0 +1,1443 @@
+# **MySQL Developer Curriculum: Beginner to Advanced and Expert**
+
+**Scope:** MySQL skills required to develop database-driven applications, design schemas, write efficient SQL, implement business logic, integrate Java applications, and optimize database interactions.
+
+Excluded: MySQL history, DBA administration, server installation theory, backup administration, replication administration, cluster management and infrastructure operations.
+
+**Version verification date: 7 December 2026.**
+
+## **1. MySQL versions to learn**
+
+You do not need to learn every MySQL release independently. Learn the features introduced across versions and understand compatibility.
+
+| Version                | Developer requirement                                                        | Priority              |
+| ---------------------- | ---------------------------------------------------------------------------- | --------------------- |
+| MySQL 5.7              | Understand legacy SQL, JSON, generated columns and application compatibility | Low                   |
+| MySQL 8.0              | Learn modern SQL features, CTEs, window functions, JSON and indexing         | Essential             |
+| MySQL 8.4 LTS          | Learn production-oriented development and compatibility                      | Essential             |
+| MySQL 9.7 LTS          | Learn the newer LTS capabilities and current SQL functionality               | Primary target        |
+| MySQL 26.10 Innovation | Explore features available in the newer Innovation branch                    | Optional / specialist |
+
+As of the verification date, the official documentation identifies MySQL 9.7.4.1 and 8.4.13.1 update builds. MySQL has separate LTS and Innovation release tracks.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://dev.mysql.com\&sz=32)
+
+dev.mysql.com+2
+
+
+
+**Recommended learning setup:** MySQL 8.4 LTS and 9.7 LTS. Use 8.0 documentation when studying feature introductions and older application compatibility.
+
+## **2. Beginner level — MySQL fundamentals for developers**
+
+Beginner
+
+### **Module 1. Relational database fundamentals**
+
+| Topic                 | Subtopics                              | Concepts and sub-concepts                                           | Version |
+| --------------------- | -------------------------------------- | ------------------------------------------------------------------- | ------- |
+| Database fundamentals | Database, DBMS, RDBMS                  | Tables, rows, columns, records, attributes, relationships           | All     |
+| Relational modeling   | Entities, attributes, relationships    | Entity identification, entity integrity, referential integrity      | All     |
+| Keys                  | Primary, foreign, candidate, alternate | Unique identification, composite keys, natural keys, surrogate keys | All     |
+| Relationships         | 1:1, 1:M, M:N                          | Cardinality, relationship mapping, junction tables                  | All     |
+| Normalization         | 1NF, 2NF, 3NF, BCNF                    | Functional dependencies, insertion/update/deletion anomalies        | All     |
+| Denormalization       | Controlled redundancy                  | Read optimization, reporting structures, consistency implications   | All     |
+
+### **Module 2. MySQL data types**
+
+**2.1 Numeric data types**
+
+- Integer: `TINYINT`, `SMALLINT`, `MEDIUMINT`, `INT`, `BIGINT`.
+- Decimal: `DECIMAL`, `NUMERIC`.
+- Floating-point: `FLOAT`, `DOUBLE`.
+- Binary numeric: `BIT`.
+
+Concepts and sub-concepts:
+
+- Signed and unsigned values.
+- Minimum and maximum ranges.
+- Precision and scale.
+- Integer overflow.
+- Floating-point approximation.
+- Decimal accuracy.
+- Numeric conversion.
+- Rounding and truncation.
+
+**2.2 String data types**
+
+- `CHAR`
+- `VARCHAR`
+- `TINYTEXT`
+- `TEXT`
+- `MEDIUMTEXT`
+- `LONGTEXT`
+- `BINARY`
+- `VARBINARY`
+- `TINYBLOB`
+- `BLOB`
+- `MEDIUMBLOB`
+- `LONGBLOB`
+- `ENUM`
+- `SET`
+
+Concepts and sub-concepts:
+
+- Fixed-length versus variable-length strings.
+- Character length versus byte length.
+- String comparison.
+- Case sensitivity.
+- Binary versus non-binary data.
+- Padding.
+- String storage requirements.
+
+**2.3 Date and time data types**
+
+- `DATE`
+- `TIME`
+- `DATETIME`
+- `TIMESTAMP`
+- `YEAR`
+
+Concepts and sub-concepts:
+
+- Date ranges.
+- Fractional seconds.
+- Time-zone conversion.
+- UTC storage strategy.
+- Automatic date/time values.
+- Date arithmetic.
+- Date formatting.
+
+**2.4 Other data types**
+
+- `JSON`
+- `GEOMETRY`
+- `POINT`
+- `LINESTRING`
+- `POLYGON`
+
+Concepts and sub-concepts:
+
+- JSON document representation.
+- Spatial coordinates.
+- Spatial reference systems.
+- Geometry validation.
+
+**Versions:** Core data types across all versions. JSON is available from MySQL 5.7; newer JSON capabilities should be studied on 8.0 and later.
+
+### **Module 3. Database and table creation**
+
+| Topic              | Subtopics                          | Concepts and sub-concepts                            | Version |
+| ------------------ | ---------------------------------- | ---------------------------------------------------- | ------- |
+| Database creation  | `CREATE DATABASE`, `DROP DATABASE` | Schema creation, default character set and collation | All     |
+| Table creation     | `CREATE TABLE`                     | Columns, data types, defaults, storage engine        | All     |
+| Table alteration   | `ALTER TABLE`                      | Add/drop/modify columns, rename columns              | All     |
+| Table deletion     | `DROP TABLE`, `TRUNCATE TABLE`     | Object deletion, data removal                        | All     |
+| Column definitions | NULL, NOT NULL, DEFAULT            | Nullability, default expressions, generated values   | All     |
+| Auto-generated IDs | `AUTO_INCREMENT`                   | Identifier generation, last inserted ID              | All     |
+| Schema inspection  | `DESCRIBE`, `SHOW CREATE TABLE`    | Table structure, object definitions                  | All     |
+
+### **Module 4. SQL fundamentals**
+
+**4.1 SQL command categories**
+
+- DDL: `CREATE`, `ALTER`, `DROP`, `TRUNCATE`.
+- DML: `INSERT`, `UPDATE`, `DELETE`, `REPLACE`.
+- Query: `SELECT`.
+- TCL: `COMMIT`, `ROLLBACK`, `SAVEPOINT`.
+- DCL: `GRANT`, `REVOKE`.
+
+**4.2 SELECT queries**
+
+- Selecting individual columns.
+- Selecting all columns.
+- Column aliases.
+- Expressions.
+- `DISTINCT`.
+- `LIMIT`.
+- `OFFSET`.
+
+**4.3 Filtering**
+
+- `WHERE`.
+- `AND`, `OR`, `NOT`.
+- `IN`, `NOT IN`.
+- `BETWEEN`.
+- `LIKE`.
+- `IS NULL`.
+- `IS NOT NULL`.
+- Comparison operators.
+
+**4.4 Sorting**
+
+- `ORDER BY`.
+- Ascending and descending.
+- Multiple-column sorting.
+- Sorting by expressions.
+- NULL ordering behavior.
+
+**4.5 Conditional expressions**
+
+- `CASE`.
+- `IF`.
+- `IFNULL`.
+- `NULLIF`.
+- `COALESCE`.
+
+Concepts and sub-concepts:
+
+- Expression evaluation.
+- Conditional branches.
+- NULL propagation.
+- Boolean logic.
+- Three-valued SQL logic.
+- Implicit and explicit type conversion.
+
+**Versions:** All.
+
+### **Module 5. CRUD operations**
+
+| Topic         | Subtopics                        | Concepts and sub-concepts                            | Version |
+| ------------- | -------------------------------- | ---------------------------------------------------- | ------- |
+| INSERT        | Single-row, multi-row            | Column mapping, default values, generated IDs        | All     |
+| UPDATE        | Single-column, multiple-column   | Conditional updates, expressions, affected rows      | All     |
+| DELETE        | Single-row, multi-row            | Conditional deletion, referential integrity          | All     |
+| INSERT SELECT | Insert using query results       | Data transformation and copying                      | All     |
+| UPSERT        | Duplicate-key handling           | `INSERT ... ON DUPLICATE KEY UPDATE`                 | All     |
+| Bulk DML      | Batch insertion and modification | Batch size, transaction boundaries, write efficiency | All     |
+
+### **Module 6. MySQL built-in functions**
+
+**6.1 String functions**
+
+`CONCAT`, `CONCAT_WS`, `LENGTH`, `CHAR_LENGTH`, `SUBSTRING`, `LEFT`, `RIGHT`, `TRIM`, `LOWER`, `UPPER`, `REPLACE`, `INSTR`, `LOCATE`, `LPAD`, `RPAD`.
+
+Sub-concepts: String manipulation, comparison, extraction, replacement and formatting.
+
+**6.2 Numeric functions**
+
+`ABS`, `ROUND`, `CEIL`, `FLOOR`, `MOD`, `POWER`, `SQRT`, `SIGN`, `TRUNCATE`, `RAND`.
+
+Sub-concepts: Exact arithmetic, approximate arithmetic, rounding and precision.
+
+**6.3 Date functions**
+
+`NOW`, `CURDATE`, `CURTIME`, `DATE`, `TIME`, `DATE_ADD`, `DATE_SUB`, `DATEDIFF`, `TIMESTAMPDIFF`, `DATE_FORMAT`, `STR_TO_DATE`, `LAST_DAY`.
+
+Sub-concepts: Date calculations, interval arithmetic, calendar operations and formatting.
+
+**6.4 Aggregate functions**
+
+`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP_CONCAT`.
+
+Sub-concepts: Aggregation, NULL behavior, distinct aggregation and group calculations.
+
+**6.5 Conversion functions**
+
+`CAST`, `CONVERT`.
+
+Sub-concepts: Explicit type conversion, implicit conversion, character conversion and numeric conversion.
+
+**6.6 Information functions**
+
+`VERSION`, `DATABASE`, `USER`, `CURRENT_USER`, `CONNECTION_ID`, `LAST_INSERT_ID`, `ROW_COUNT`.
+
+**Versions:** All, subject to individual function availability and behavior.
+
+### **Module 7. Joins and relationships**
+
+**7.1 Basic joins**
+
+- INNER JOIN.
+- LEFT JOIN.
+- RIGHT JOIN.
+- CROSS JOIN.
+
+**7.2 Advanced joins**
+
+- Self join.
+- Multi-table join.
+- Multiple-condition join.
+- Non-equi join.
+
+**7.3 Join concepts**
+
+- Primary-key/foreign-key matching.
+- Join predicates.
+- Join cardinality.
+- Duplicate row multiplication.
+- NULL-extended rows.
+- Join ordering.
+- Qualified column references.
+- `ON` versus `WHERE` conditions.
+
+**7.4 Application-oriented join scenarios**
+
+- Employee and department.
+- Customer and invoices.
+- Invoice and invoice lines.
+- Users and roles.
+- Many-to-many relationships.
+- Parent-child relationships.
+
+**Versions:** All.
+
+### **Module 8. Constraints and data integrity**
+
+| Constraint       | Subtopics                    | Concepts and sub-concepts                   | Version              |
+| ---------------- | ---------------------------- | ------------------------------------------- | -------------------- |
+| PRIMARY KEY      | Single/composite primary key | Uniqueness, non-nullability                 | All                  |
+| FOREIGN KEY      | Parent-child relationship    | Referential integrity, orphan prevention    | All                  |
+| UNIQUE           | Single/composite unique keys | Duplicate prevention, NULL behavior         | All                  |
+| NOT NULL         | Mandatory columns            | Nullability enforcement                     | All                  |
+| DEFAULT          | Default values               | Explicit and implicit default behavior      | All                  |
+| CHECK            | Conditional constraints      | Range validation, business-rule enforcement | Enforced from 8.0.16 |
+| GENERATED COLUMN | Virtual/stored columns       | Expression-based derived values             | 5.7+                 |
+
+**Versions:** Learn all constraints on 8.4/9.7. Pay particular attention to the change in CHECK enforcement in 8.0.16.
+
+# **3. Intermediate level — Application SQL development**
+
+Intermediate
+
+### **Module 9. Aggregate queries and reporting**
+
+| Topic                   | Subtopics                     | Concepts and sub-concepts                | Version |
+| ----------------------- | ----------------------------- | ---------------------------------------- | ------- |
+| GROUP BY                | Single/multiple columns       | Group formation and grouped calculations | All     |
+| HAVING                  | Aggregate filtering           | Group-level conditions                   | All     |
+| DISTINCT aggregation    | COUNT DISTINCT, SUM DISTINCT  | Duplicate elimination during aggregation | All     |
+| GROUP_CONCAT            | String aggregation            | Separator, ordering, result limits       | All     |
+| WITH ROLLUP             | Hierarchical totals           | Subtotals, grand totals                  | All     |
+| Conditional aggregation | CASE with aggregate functions | Conditional counts and sums              | All     |
+
+### **Module 10. Subqueries**
+
+**Topics and subtopics**
+
+- Scalar subqueries.
+- Single-row subqueries.
+- Multiple-row subqueries.
+- Correlated subqueries.
+- Nested subqueries.
+- Derived tables.
+- Subqueries in SELECT.
+- Subqueries in WHERE.
+- Subqueries in FROM.
+- Subqueries in HAVING.
+
+**Concepts and sub-concepts**
+
+- `IN`.
+- `NOT IN`.
+- `EXISTS`.
+- `NOT EXISTS`.
+- `ANY`.
+- `ALL`.
+- Comparison operators.
+- Subquery result cardinality.
+- Correlation and execution dependency.
+- NULL behavior in subqueries.
+- Subquery versus JOIN.
+- Subquery versus CTE.
+
+**Version:** All, with optimizer improvements across releases.
+
+### **Module 11. Common Table Expressions (CTEs)**
+
+- Non-recursive CTE.
+- Recursive CTE.
+- Multiple CTE definitions.
+- CTE chaining.
+- CTE reuse.
+- CTE with INSERT.
+- CTE with UPDATE/DELETE where supported.
+- CTE within complex SELECT statements.
+
+Concepts and sub-concepts:
+
+- `WITH`.
+- `WITH RECURSIVE`.
+- Anchor member.
+- Recursive member.
+- Termination conditions.
+- Recursive depth.
+- Hierarchical data.
+- Organizational structures.
+- Recursive query result construction.
+- CTE merging versus materialization.
+
+**Version:** MySQL 8.0+.
+
+### **Module 12. Window functions**
+
+**12.1 Ranking functions**
+
+- `ROW_NUMBER()`.
+- `RANK()`.
+- `DENSE_RANK()`.
+- `NTILE()`.
+
+**12.2 Value functions**
+
+- `LAG()`.
+- `LEAD()`.
+- `FIRST_VALUE()`.
+- `LAST_VALUE()`.
+- `NTH_VALUE()`.
+
+**12.3 Aggregate window functions**
+
+- `SUM() OVER`.
+- `AVG() OVER`.
+- `COUNT() OVER`.
+- `MIN() OVER`.
+- `MAX() OVER`.
+
+**12.4 Window concepts**
+
+- `OVER()`.
+- `PARTITION BY`.
+- `ORDER BY`.
+- `ROWS`.
+- `RANGE`.
+- Window frames.
+- Named windows.
+
+**12.5 Real-world scenarios**
+
+- Latest record per customer.
+- Top three invoices per client.
+- Running totals.
+- Monthly cumulative sales.
+- Previous transaction comparison.
+- Moving averages.
+- Ranking employees.
+- Duplicate detection.
+
+**Version:** MySQL 8.0+.
+
+### **Module 13. Set operations**
+
+- `UNION`.
+- `UNION ALL`.
+- `INTERSECT`.
+- `EXCEPT`.
+
+Concepts and sub-concepts:
+
+- Result-set compatibility.
+- Column count and type compatibility.
+- Duplicate elimination.
+- Set difference.
+- Combined query ordering.
+
+**Version:** UNION and UNION ALL across releases; INTERSECT and EXCEPT in MySQL 8.0.31+.
+
+### **Module 14. Indexing for developers**
+
+**14.1 Basic indexes**
+
+- Primary index.
+- Secondary index.
+- Unique index.
+- Composite index.
+
+**14.2 Index structures and concepts**
+
+- B-tree.
+- Clustered index.
+- Secondary index.
+- Index lookup.
+- Index cardinality.
+- Selectivity.
+
+**14.3 Advanced index design**
+
+- Leftmost-prefix rule.
+- Composite column ordering.
+- Covering indexes.
+- Index-only access.
+- Prefix indexes.
+- Descending indexes.
+- Invisible indexes.
+- Functional indexes.
+- Full-text indexes.
+- Spatial indexes.
+
+**14.4 Index design scenarios**
+
+- Equality conditions.
+- Range conditions.
+- Multiple filtering conditions.
+- Sorting.
+- Joining.
+- Grouping.
+- Pagination.
+- Frequent INSERT/UPDATE operations.
+
+**Version coverage:**
+
+- Basic indexing: All.
+- Invisible and descending indexes: 8.0+.
+- Functional indexes: 8.0.13+.
+- Other modern index features: verify the exact 8.4/9.7 support and restrictions.
+
+### **Module 15. Transactions**
+
+**15.1 Transaction statements**
+
+- `START TRANSACTION`.
+- `COMMIT`.
+- `ROLLBACK`.
+- `SAVEPOINT`.
+- `ROLLBACK TO SAVEPOINT`.
+- `RELEASE SAVEPOINT`.
+
+**15.2 ACID**
+
+- Atomicity.
+- Consistency.
+- Isolation.
+- Durability.
+
+**15.3 Transaction concepts**
+
+- Transaction boundaries.
+- Autocommit.
+- Implicit commits.
+- Multi-statement transactions.
+- Rollback behavior.
+- Transaction failures.
+- Data consistency.
+
+**15.4 Isolation levels**
+
+- READ UNCOMMITTED.
+- READ COMMITTED.
+- REPEATABLE READ.
+- SERIALIZABLE.
+
+**15.5 Transaction anomalies**
+
+- Dirty reads.
+- Non-repeatable reads.
+- Phantom reads.
+- Lost updates.
+- Write conflicts.
+
+**Versions:** All major versions; learn InnoDB transactional behavior on 8.4/9.7.
+
+### **Module 16. Views**
+
+- CREATE VIEW.
+- ALTER VIEW.
+- DROP VIEW.
+- Updatable views.
+- Non-updatable views.
+- Nested views.
+- View security.
+- View dependencies.
+- View merging and materialization during query execution.
+
+Concepts:
+
+- Data abstraction.
+- Query reuse.
+- Access restrictions.
+- Definer and invoker security.
+- `WITH CHECK OPTION`.
+
+**Version:** All.
+
+Note: MySQL does not provide conventional native materialized views equivalent to those found in some other database products. Developers typically implement summary tables and refresh logic when needed.
+
+### **Module 17. Stored programs**
+
+This is particularly useful for developers maintaining database-side business logic or migrating Oracle PL/SQL applications.
+
+**17.1 Stored procedures**
+
+- `CREATE PROCEDURE`.
+- `CALL`.
+- IN parameters.
+- OUT parameters.
+- INOUT parameters.
+- Local variables.
+- Multiple result sets.
+
+**17.2 Stored functions**
+
+- `CREATE FUNCTION`.
+- Return types.
+- Function arguments.
+- Determinism.
+- Function restrictions.
+- SQL expressions inside functions.
+
+**17.3 Control flow**
+
+- IF.
+- CASE.
+- WHILE.
+- REPEAT.
+- LOOP.
+- LEAVE.
+- ITERATE.
+
+**17.4 Exception handling**
+
+- `DECLARE HANDLER`.
+- `DECLARE CONDITION`.
+- `SIGNAL`.
+- `RESIGNAL`.
+- SQLEXCEPTION.
+- SQLWARNING.
+- NOT FOUND.
+- Custom SQLSTATE.
+
+**17.5 Cursors**
+
+- Cursor declaration.
+- Cursor opening.
+- FETCH.
+- Cursor closing.
+- NOT FOUND handler.
+- Cursor loops.
+- Cursor limitations.
+
+**17.6 Dynamic SQL**
+
+- PREPARE.
+- EXECUTE.
+- DEALLOCATE PREPARE.
+- Dynamic query construction.
+- Parameter binding.
+- SQL injection prevention.
+
+**17.7 Triggers**
+
+- BEFORE INSERT.
+- AFTER INSERT.
+- BEFORE UPDATE.
+- AFTER UPDATE.
+- BEFORE DELETE.
+- AFTER DELETE.
+- OLD and NEW values.
+- Trigger execution order.
+- Auditing and validation.
+
+**17.8 Events**
+
+- One-time events.
+- Recurring events.
+- Event scheduling.
+- Event definitions.
+
+**Version:** All, with version-specific behavior checked against the relevant manual.
+
+### **Module 18. JSON development**
+
+**18.1 JSON fundamentals**
+
+- JSON objects.
+- JSON arrays.
+- Nested JSON.
+- JSON scalar values.
+- JSON storage.
+- JSON validation.
+
+**18.2 JSON retrieval**
+
+- `JSON_EXTRACT`.
+- `JSON_VALUE`.
+- `JSON_CONTAINS`.
+- `JSON_CONTAINS_PATH`.
+- `JSON_KEYS`.
+- `JSON_LENGTH`.
+- `JSON_TYPE`.
+- `JSON_TABLE`.
+
+**18.3 JSON modification**
+
+- `JSON_SET`.
+- `JSON_INSERT`.
+- `JSON_REPLACE`.
+- `JSON_REMOVE`.
+- `JSON_ARRAY_APPEND`.
+- `JSON_OBJECT`.
+- `JSON_ARRAY`.
+
+**18.4 JSON indexing**
+
+- Generated columns.
+- Indexed generated columns.
+- Functional indexes.
+- Multi-valued indexes.
+- JSON path expressions.
+
+**18.5 Application design**
+
+- Relational versus JSON modeling.
+- Flexible attributes.
+- Nested application payloads.
+- JSON schema validation.
+- JSON querying.
+- JSON serialization and deserialization.
+- Java object-to-JSON mapping.
+
+**Versions:** JSON type from 5.7; modern JSON functions and capabilities across 8.0+; verify the precise feature availability on 8.4 and 9.7.
+
+# **4. Advanced level — Production application development**
+
+Advanced
+
+### **Module 19. Query execution and EXPLAIN**
+
+**19.1 Query execution concepts**
+
+- SQL parsing.
+- Query validation.
+- Query optimization.
+- Access-path selection.
+- Query execution.
+- Result-set generation.
+
+**19.2 EXPLAIN**
+
+- `EXPLAIN`.
+- `EXPLAIN FORMAT=JSON`.
+- `EXPLAIN ANALYZE`.
+
+**19.3 Execution plan concepts**
+
+- Table access types.
+- Possible keys.
+- Selected keys.
+- Key length.
+- Estimated rows.
+- Actual rows.
+- Filter percentage.
+- Join order.
+- Cost estimates.
+- Temporary tables.
+- Filesort.
+
+**19.4 Optimizer behavior**
+
+- Cost-based optimization.
+- Join reordering.
+- Index selection.
+- Predicate pushdown.
+- Range optimization.
+- Subquery transformations.
+- Derived-table merging.
+- CTE materialization.
+- Semijoin optimization.
+- Histograms.
+
+**Version:** EXPLAIN across versions; EXPLAIN ANALYZE from MySQL 8.0.18.
+
+### **Module 20. Advanced query optimization**
+
+| Topic                 | Subtopics                       | Concepts and sub-concepts              |
+| --------------------- | ------------------------------- | -------------------------------------- |
+| Query rewriting       | Equivalent query expressions    | Simplification, predicate reduction    |
+| Join optimization     | Multi-table queries             | Join order, cardinality, selectivity   |
+| Index optimization    | Composite and covering indexes  | Index access, index condition pushdown |
+| Aggregation           | GROUP BY and window functions   | Early filtering, aggregation cost      |
+| Subquery optimization | Correlated queries              | Semijoin, materialization              |
+| Pagination            | LIMIT/OFFSET, keyset pagination | Large-offset cost, stable ordering     |
+| Sorting               | ORDER BY                        | Index-assisted ordering, filesort      |
+| Query reduction       | N+1 queries                     | Fetch strategy, batch retrieval        |
+| Data retrieval        | Large result sets               | Streaming, pagination, fetch size      |
+
+### **Module 21. Locking and concurrency for developers**
+
+**21.1 Lock types**
+
+- Shared locks.
+- Exclusive locks.
+- Record locks.
+- Gap locks.
+- Next-key locks.
+- Intention locks.
+- Metadata locks.
+
+**21.2 SQL locking clauses**
+
+- `SELECT ... FOR UPDATE`.
+- `SELECT ... FOR SHARE`.
+- Locking reads.
+- Lock duration.
+- Lock scope.
+
+**21.3 Concurrency problems**
+
+- Deadlocks.
+- Lock waits.
+- Blocking transactions.
+- Lost updates.
+- Concurrent modifications.
+- Long-running transactions.
+
+**21.4 Application concurrency strategies**
+
+- Optimistic locking.
+- Pessimistic locking.
+- Version columns.
+- Atomic updates.
+- Transaction retry.
+- Idempotent requests.
+- Duplicate-request prevention.
+
+**Version:** InnoDB locking and transaction concepts across versions; understand the particular implementation on 8.4/9.7.
+
+### **Module 22. Advanced InnoDB concepts for developers**
+
+You do not need to become an InnoDB engineer, but you need to understand how the engine affects application behavior.
+
+**22.1 Storage architecture**
+
+- Clustered indexes.
+- Secondary indexes.
+- Pages.
+- B-tree structure.
+- Tablespaces.
+- Row storage.
+
+**22.2 Transaction architecture**
+
+- MVCC.
+- Undo logs.
+- Redo logs.
+- Read views.
+- Consistent reads.
+- Crash recovery concepts.
+
+**22.3 Performance implications**
+
+- Primary-key selection.
+- Secondary-index lookups.
+- Index maintenance.
+- Long-running transactions.
+- Undo history.
+- Random versus sequential access.
+- Write amplification.
+
+**22.4 Concurrency implications**
+
+- Record locks.
+- Gap locks.
+- Next-key locks.
+- Deadlock detection.
+- Isolation-level behavior.
+
+**Version:** All modern InnoDB versions; study 8.4/9.7 implementation and differences.
+
+### **Module 23. Schema design for real-world applications**
+
+**23.1 Transactional schemas**
+
+- Customer tables.
+- User tables.
+- Invoice headers.
+- Invoice lines.
+- Payment tables.
+- Approval tables.
+- Workflow tables.
+- Audit tables.
+
+**23.2 Advanced relationships**
+
+- Self-referencing tables.
+- Hierarchical data.
+- Many-to-many relationships.
+- Polymorphic associations.
+- Associative entities.
+
+**23.3 Application data modeling**
+
+- Created date.
+- Modified date.
+- Created by.
+- Modified by.
+- Status fields.
+- Soft deletion.
+- Historical records.
+- Audit columns.
+- Version columns.
+
+**23.4 Multi-tenant schemas**
+
+- Tenant identifier.
+- Shared schema.
+- Tenant-aware relationships.
+- Tenant-aware unique constraints.
+- Tenant isolation.
+- Tenant-specific data access.
+- Composite indexing involving tenant identifiers.
+
+**23.5 Data lifecycle**
+
+- Historical records.
+- Archival-friendly schema.
+- Retention fields.
+- Logical deletion.
+- Status transitions.
+- Data reconciliation.
+
+**Version:** All.
+
+### **Module 24. Partitioning for application developers**
+
+Partitioning is an advanced concept, not a default solution for every large table.
+
+**24.1 Partitioning types**
+
+- RANGE.
+- RANGE COLUMNS.
+- LIST.
+- LIST COLUMNS.
+- HASH.
+- KEY.
+
+**24.2 Partition concepts**
+
+- Partition expression.
+- Partition key.
+- Partition pruning.
+- Partition boundaries.
+- Partition elimination.
+- Partition maintenance.
+
+**24.3 Developer considerations**
+
+- Unique-key restrictions.
+- Primary-key design.
+- Query compatibility.
+- Foreign-key restrictions.
+- Partition-key selection.
+- Query predicates that enable pruning.
+- Partitioning versus indexing.
+
+**Version:** MySQL 5.7+ and modern versions, with version-specific restrictions. Study 8.4/9.7 syntax and limitations.
+
+### **Module 25. SQL security**
+
+**25.1 SQL injection**
+
+- Dynamic SQL vulnerabilities.
+- Untrusted user inputs.
+- SQL concatenation vulnerabilities.
+- Injection through search conditions.
+- Injection through sorting and filtering.
+
+**25.2 Secure query development**
+
+- Prepared statements.
+- Parameterized queries.
+- Bound parameters.
+- Input validation.
+- Safe dynamic SQL.
+- Whitelisted identifiers.
+
+**25.3 Application privileges**
+
+- Application database users.
+- Read-only users.
+- Read-write users.
+- Schema-specific access.
+- Least privilege.
+- Stored routine security.
+
+**25.4 Data protection**
+
+- Password protection.
+- Sensitive data handling.
+- Data masking considerations.
+- Encrypted connections.
+- Personally identifiable information.
+- Secure logging.
+
+**Versions:** All; authentication compatibility and role behavior require particular attention on 8.4/9.7.
+
+### **Module 26. Java application and MySQL integration**
+
+High priority for Java developers
+
+**26.1 JDBC**
+
+- JDBC architecture.
+- JDBC drivers.
+- Connection.
+- Statement.
+- PreparedStatement.
+- CallableStatement.
+- ResultSet.
+- ResultSetMetaData.
+- DatabaseMetaData.
+- SQLException.
+
+**26.2 MySQL Connector/J**
+
+- Driver configuration.
+- JDBC connection URL.
+- Authentication.
+- Prepared statements.
+- Parameter binding.
+- Batch execution.
+- Generated keys.
+- Date/time mapping.
+- BLOB/CLOB handling.
+- Exception and SQLSTATE mapping.
+- TLS connection configuration.
+
+**26.3 JDBC transactions**
+
+- Auto-commit.
+- `setAutoCommit`.
+- `commit`.
+- `rollback`.
+- Savepoints.
+- Isolation-level configuration.
+- Transaction boundaries.
+
+**26.4 Connection pooling**
+
+- HikariCP.
+- Connection acquisition.
+- Connection release.
+- Pool size.
+- Connection timeout.
+- Validation.
+- Connection lifecycle.
+- Connection leak prevention.
+
+**26.5 Spring integration**
+
+- Spring JDBC.
+- JdbcTemplate.
+- NamedParameterJdbcTemplate.
+- Spring Data JPA.
+- Hibernate.
+- Transaction management.
+- `@Transactional`.
+- Transaction propagation.
+- Transaction isolation.
+- Exception translation.
+
+**26.6 ORM development**
+
+- Entity mapping.
+- Primary-key mapping.
+- Relationships.
+- Lazy loading.
+- Eager loading.
+- Cascading.
+- Entity lifecycle.
+- Dirty checking.
+- Optimistic locking.
+- Pessimistic locking.
+- Native SQL.
+- JPQL.
+- N+1 query problem.
+
+**26.7 Java/MySQL type compatibility**
+
+- Java String and MySQL VARCHAR/TEXT.
+- Java Integer/Long and MySQL numeric types.
+- BigDecimal and DECIMAL.
+- LocalDate and DATE.
+- LocalDateTime and DATETIME.
+- Instant and timestamp handling.
+- UUID mapping strategies.
+- JSON mapping.
+- Binary data mapping.
+
+**Version:** MySQL Server 8.0+ / 8.4 / 9.7. Connector/J compatibility and version must be validated separately. The current Connector/J 26.10 guide recommends that release and documents compatibility with MySQL Server 8.0 and later.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://dev.mysql.com\&sz=32)
+
+dev.mysql.com+1
+
+
+
+### **Module 27. Database migrations and schema versioning**
+
+**27.1 Schema migration**
+
+- Create migrations.
+- Alter migrations.
+- Drop migrations.
+- Data migrations.
+- Migration ordering.
+- Migration validation.
+
+**27.2 Migration tools**
+
+- Flyway.
+- Liquibase.
+
+**27.3 Deployment strategies**
+
+- Versioned SQL scripts.
+- Repeatable migrations.
+- Expand-and-contract.
+- Backward-compatible schema changes.
+- Application and schema deployment ordering.
+- Failed migration recovery.
+
+**27.4 Version compatibility**
+
+- MySQL 8.0 to 8.4 compatibility.
+- MySQL 8.4 to 9.7 compatibility.
+- Deprecated SQL syntax.
+- Removed functionality.
+- Reserved words.
+- SQL mode changes.
+- Authentication changes.
+- Connector compatibility.
+
+**Version:** All relevant release transitions; develop against the target server version.
+
+### **Module 28. Database testing**
+
+**28.1 SQL testing**
+
+- CRUD tests.
+- Constraint tests.
+- Join-result validation.
+- Aggregate-result validation.
+- NULL behavior.
+- Data-type validation.
+
+**28.2 Transaction testing**
+
+- Commit validation.
+- Rollback validation.
+- Deadlock tests.
+- Concurrent update tests.
+- Isolation tests.
+
+**28.3 Java integration tests**
+
+- Repository tests.
+- DAO tests.
+- JDBC tests.
+- JPA tests.
+- Transaction tests.
+- Exception tests.
+
+**28.4 Testing tools and practices**
+
+- JUnit.
+- Testcontainers.
+- Migration testing.
+- Integration testing.
+- Seed data.
+- Test fixtures.
+- SQL assertions.
+- Execution-plan regression checks.
+
+**Version:** Match test MySQL version to application target. Test both 8.4 and 9.7 when compatibility is required.
+
+# **5. Expert level — MySQL database development engineering**
+
+Expert
+
+At this level, you should be able to design and build database-intensive enterprise applications, not merely write complicated SQL.
+
+### **Module 29. Advanced optimizer understanding**
+
+| Topic                  | Subtopics                  | Concepts and sub-concepts                       | Version           |
+| ---------------------- | -------------------------- | ----------------------------------------------- | ----------------- |
+| Cost model             | Query costs                | CPU, I/O, estimated execution cost              | All               |
+| Cardinality            | Row estimation             | Statistics, histograms, selectivity             | 8.0+              |
+| Join optimization      | Join ordering              | Nested-loop and other supported join strategies | Version-dependent |
+| Query transformation   | Subqueries, derived tables | Merging, materialization, semijoin              | 8.0+              |
+| Predicate optimization | Condition pushdown         | Range access, index condition pushdown          | Version-dependent |
+| Optimizer tracing      | Trace output               | Why an access path was selected                 | Modern versions   |
+| Query hints            | Index and optimizer hints  | Influencing optimizer decisions                 | Version-dependent |
+
+### **Module 30. Advanced indexing engineering**
+
+- Composite-index ordering.
+- Covering-index design.
+- Functional indexes.
+- Generated-column indexes.
+- Invisible indexes.
+- Descending indexes.
+- Prefix indexes.
+- Full-text index design.
+- Spatial index design.
+- Multi-valued JSON indexes.
+- Index selectivity analysis.
+- Index redundancy.
+- Index maintenance cost.
+- Primary-key size implications.
+- Query-specific index selection.
+
+**Version:** Primarily 8.0+, 8.4 and 9.7.
+
+### **Module 31. Advanced transaction engineering**
+
+**Topics**
+
+- Transaction boundaries across application services.
+- Nested transaction limitations.
+- Transaction propagation.
+- Optimistic and pessimistic concurrency.
+- Isolation-level selection.
+- Deadlock handling.
+- Lock ordering.
+- Idempotency.
+- Concurrent request handling.
+- Atomic application operations.
+
+**Concepts and sub-concepts**
+
+- Lost-update prevention.
+- Duplicate invoice prevention.
+- Atomic balance updates.
+- Concurrent approval processing.
+- Inventory reservation.
+- Retry safety.
+- Transaction rollback consistency.
+- Business-level invariants.
+
+**Version:** All modern InnoDB versions.
+
+### **Module 32. Advanced database application architecture**
+
+**Topics**
+
+- Repository pattern.
+- DAO pattern.
+- Data access abstraction.
+- CQRS.
+- Transactional outbox.
+- Event-driven integration.
+- Database-per-service patterns.
+- Read/write separation.
+- Multi-tenant data access.
+- Audit and history modeling.
+
+**Concepts and sub-concepts**
+
+- Aggregate boundaries.
+- Transaction ownership.
+- Idempotent commands.
+- Reliable event publishing.
+- Duplicate event handling.
+- Cross-service consistency.
+- Schema ownership.
+- Application-level data integrity.
+
+**Version:** Primarily application-architecture concepts; MySQL implementation across 8.4/9.7.
+
+### **Module 33. Large-scale query and data performance**
+
+**Topics**
+
+- Bulk inserts.
+- Batch updates.
+- Batch deletes.
+- Efficient pagination.
+- Keyset pagination.
+- Large result-set handling.
+- Streaming result sets.
+- Aggregation optimization.
+- SQL round-trip reduction.
+- N+1 elimination.
+- Read/write separation.
+- Query result caching strategy.
+
+**Concepts**
+
+- Throughput.
+- Query latency.
+- Query frequency.
+- Fetch size.
+- Batch size.
+- Lock contention.
+- Memory usage.
+- Application/database round trips.
+
+**Version:** 8.4/9.7 and application-driver-specific behavior.
+
+### **Module 34. Advanced integration and data movement**
+
+**Topics**
+
+- CSV data import.
+- Bulk data loading.
+- SQL-based data transformation.
+- JSON interchange.
+- Database integration APIs.
+- Binary-log-based CDC.
+- Debezium.
+- Kafka integration.
+- Transactional outbox.
+- Event reconciliation.
+
+**Concepts and sub-concepts**
+
+- Data consistency.
+- Transaction ordering.
+- Event duplication.
+- Schema evolution.
+- Idempotent consumers.
+- Offset tracking.
+- Data transformation.
+- Reliable application integration.
+
+**Version:** Core SQL features across releases; CDC and connector compatibility must be verified independently.
+
+### **Module 35. Modern MySQL developer features**
+
+This is a specialist module rather than a prerequisite for ordinary CRUD-based application development.
+
+**35.1 Advanced JSON document functionality**
+
+- JSON document modeling.
+- JSON_TABLE.
+- Generated-column indexing.
+- Multi-valued indexing.
+- Document-query patterns.
+- JSON duality views where supported.
+
+**35.2 Vector data**
+
+- VECTOR data type.
+- Vector representation.
+- Vector functions.
+- Similarity calculations.
+- Embedding storage.
+- Application integration.
+
+**35.3 Advanced search**
+
+- Full-text search.
+- Search relevance.
+- Boolean search.
+- Search tokenization.
+- Search index design.
+
+**35.4 Spatial development**
+
+- Spatial types.
+- Coordinate systems.
+- Spatial predicates.
+- Spatial indexes.
+- Distance calculations.
+
+**Versions:**
+
+- JSON: 5.7+, with modern capabilities in 8.0+.
+- Vector: consult the current 9.7 documentation; the 9.7 reference manual includes VECTOR and vector functions.
+- JSON duality views: study the 9.7 documentation and verify edition and deployment availability.
+- Spatial and full-text: available across multiple release families, with version-specific differences.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://dev.mysql.com\&sz=32)
+
+  dev.mysql.com+2
+
+
+
+# **6. Complete version-wise feature matrix**
+
+This is the most useful quick-reference table for deciding which version to use when developing an application.
+
+| Developer feature          | 5.7     | 8.0     | 8.4 | 9.7        | 26.10              |
+| -------------------------- | ------- | ------- | --- | ---------- | ------------------ |
+| Basic SQL                  | Yes     | Yes     | Yes | Yes        | Yes                |
+| Joins                      | Yes     | Yes     | Yes | Yes        | Yes                |
+| Subqueries                 | Yes     | Yes     | Yes | Yes        | Yes                |
+| JSON data type             | Yes     | Yes     | Yes | Yes        | Yes                |
+| Generated columns          | Yes     | Yes     | Yes | Yes        | Yes                |
+| CTEs                       | No      | Yes     | Yes | Yes        | Yes                |
+| Recursive CTEs             | No      | Yes     | Yes | Yes        | Yes                |
+| Window functions           | No      | Yes     | Yes | Yes        | Yes                |
+| Enforced CHECK constraints | No      | 8.0.16+ | Yes | Yes        | Yes                |
+| Functional indexes         | No      | 8.0.13+ | Yes | Yes        | Yes                |
+| Invisible indexes          | No      | Yes     | Yes | Yes        | Yes                |
+| Roles                      | No      | Yes     | Yes | Yes        | Yes                |
+| EXPLAIN ANALYZE            | No      | 8.0.18+ | Yes | Yes        | Yes                |
+| JSON_TABLE                 | No      | Yes     | Yes | Yes        | Yes                |
+| INTERSECT / EXCEPT         | No      | 8.0.31+ | Yes | Yes        | Yes                |
+| Modern InnoDB features     | Limited | Yes     | Yes | Yes        | Yes                |
+| VECTOR data type           | No      | No      | No  | Documented | Check 26.10 manual |
+| JSON duality views         | No      | No      | No  | Documented | Check 26.10 manual |
+
+*This is a major-version learning matrix, not a guarantee that every minor release, edition, deployment provider or compatibility layer supports every feature. Verify the precise server manual before using version-sensitive functionality.*
+
+# **7. Recommended project sequence**
+
+These projects should be used to verify the curriculum through actual development.
+
+| Level        | Project                      | Required MySQL knowledge                      |
+| ------------ | ---------------------------- | --------------------------------------------- |
+| Beginner     | Student Management           | Tables, types, CRUD, constraints              |
+| Beginner     | Employee Management          | Joins, relationships, aggregates              |
+| Intermediate | Inventory Management         | Transactions, indexes, joins                  |
+| Intermediate | Banking Application          | ACID, concurrency, locking                    |
+| Intermediate | Sales Reporting              | CTEs, window functions, aggregates            |
+| Intermediate | User and Role Management     | Relationships, constraints, security          |
+| Advanced     | Invoice Processing           | Stored procedures, transactions, JSON         |
+| Advanced     | Multi-tenant Application     | Tenant-aware schema, indexes, security        |
+| Advanced     | Large Reporting Application  | EXPLAIN, query tuning, pagination             |
+| Advanced     | Enterprise Approval Workflow | Transactions, concurrency, audit design       |
+| Expert       | High-volume Invoice Engine   | Query optimization, locking, batch processing |
+| Expert       | CDC Integration Application  | Binary logs, Kafka, event processing          |
+| Expert       | Enterprise Data Platform     | Data modeling, migrations, performance        |
+
+## **8. Completion requirements**
+
+To consider a topic mastered, the developer should be able to:
+
+1. Explain the concept.
+2. Write the SQL independently.
+3. Identify relevant MySQL version requirements.
+4. Implement the functionality in a Java application.
+5. Test positive, negative and boundary conditions.
+6. Understand execution-plan implications.
+7. Identify data-integrity risks.
+8. Demonstrate performance and correctness.
+
+## **9. Official MySQL learning references**
+
+Use these manuals as the source of truth for the version-specific curriculum.
+
+**MySQL Server documentation**
+
+- [MySQL 9.7 Reference Manual](https://dev.mysql.com/doc/refman/9.7/en/?utm_source=chatgpt.com)
+- [MySQL 8.4 Reference Manual](https://dev.mysql.com/doc/refman/8.4/en/?utm_source=chatgpt.com)
+- [MySQL 9.7 Release Notes](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/?utm_source=chatgpt.com)
+- [MySQL 8.4 Release Notes](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/?utm_source=chatgpt.com)
+- [MySQL LTS and Innovation Release Model](https://dev.mysql.com/doc/refman/9.7/en/mysql-releases.html?utm_source=chatgpt.com)
+
+  **Java application development**
+- [MySQL Connector/J Developer Guide](https://dev.mysql.com/doc/connector-j/en/?utm_source=chatgpt.com)
+- [Connector/J Overview](https://dev.mysql.com/doc/connector-j/en/connector-j-overview.html?utm_source=chatgpt.com)
+
+## **Final learning priority**
+
+For an application developer, prioritize the curriculum in this order:
+
+| Priority | Subject                                                       |
+| -------- | ------------------------------------------------------------- |
+| 1        | Data types, table design and relationships                    |
+| 2        | SQL, CRUD, joins and aggregate queries                        |
+| 3        | Constraints and relational integrity                          |
+| 4        | Subqueries, CTEs and window functions                         |
+| 5        | Indexing and query optimization                               |
+| 6        | Transactions, isolation and locking                           |
+| 7        | JSON and stored programs                                      |
+| 8        | JDBC, Connector/J, Spring JDBC and JPA                        |
+| 9        | Database migrations and integration testing                   |
+| 10       | Advanced InnoDB, execution plans and concurrency              |
+| 11       | Multi-tenancy, large-volume data and application architecture |
+| 12       | Vector, CDC and other specialist functionality                |
+
+**The target should be a developer who can independently design a relational schema, write complex SQL, implement transactional business functionality, integrate MySQL with Java/Spring, diagnose inefficient queries, and develop applications that remain correct under concurrent access.**

@@ -1,0 +1,6 @@
+{
+  "name": "MySQL Developer Curriculum Tracker",
+  "description": "Interactive tracker for the complete MySQL Developer Curriculum (Beginner to Expert) with learned checkboxes, expertise levels, study notes, version matrix, and project roadmap.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
